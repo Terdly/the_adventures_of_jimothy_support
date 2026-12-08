@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Adventures of Jimothy! — 3D Trash-Snatching Adventure</title>
+  <meta name="description" content="The Adventures of Jimothy! is a 90s gross-out cartoon 3D POV trash-snatching adventure across 11 expansive maps. Offline, no ads, and no account required." />
+  <style>
+    :root {
+      --ink: #181020;
+      --purple: #231130;
+      --purple-mid: #3A1F4D;
+      --cream: #FFF7DC;
+      --mustard: #F6C83A;
+      --lime: #B7F032;
+      --pink: #FF62B0;
+      --teal: #3DE0C2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #3A1F4D 0%, var(--purple) 65%, #160A20 100%);
+      color: var(--cream);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--mustard);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 4px 5px 0 var(--ink);
+      text-decoration: none;
+      transform: rotate(-1deg);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 3px 4px 0 var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover {
+      background: var(--teal);
+    }
+
+    .hero {
+      background: var(--cream);
+      color: var(--ink);
+      border: 5px solid var(--ink);
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: 8px 10px 0 var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+
+    .pill.pink {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .pill.teal {
+      background: var(--teal);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--purple-mid);
+      max-width: 68ch;
+      margin: 0 0 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 22px;
+      font-weight: 900;
+      font-size: 1rem;
+      text-decoration: none;
+      text-shadow: 1.5px 1.5px 0 var(--ink);
+      box-shadow: 4px 5px 0 var(--ink);
+    }
+
+    .btn.secondary {
+      background: var(--mustard);
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #462B5C;
+      font-weight: 600;
+    }
+
+    .section-box {
+      background: #FFFDF5;
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 6px 7px 0 var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .section-box h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .map-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .map-tag {
+      background: #EFE4FF;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #D8C9EB;
+      margin-top: 24px;
+    }
+
+    footer a {
+      color: var(--mustard);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">🐾 The Adventures of Jimothy!</a>
+      <nav>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#maps">3D Maps</a>
+        <a class="nav-link" href="privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill">100% Offline</span>
+        <span class="pill pink">Zero Ads</span>
+        <span class="pill teal">No Account Needed</span>
+      </div>
+      <h1>Sneak Out, Rummage Bins &amp; Snatch Weird Trash in 3D!</h1>
+      <p>
+        Inspired by 90s gross-out cartoons, <strong>The Adventures of Jimothy!</strong> puts you in an
+        over-the-ears first-person 3D POV as Jimothy the suburban trash bandit. Race the 60-second
+        nightly clock, raid garbage cans, dodge painful traps, discover secret shrines, and cash in
+        your pouch at Dawn Trash Appraisal!
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#features">Explore Game Features</a>
+        <a class="btn secondary" href="privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h2>🕹️ 3D Over-the-Ears POV</h2>
+        <p>
+          Explore sprawling WebGL 3D neighborhoods and interiors with touch joystick movement, swipe-to-look
+          camera controls, an on-screen minimap radar, and interactive snatching.
+        </p>
+      </article>
+      <article class="card">
+        <h2>🗑️ 100+ Collectible Items</h2>
+        <p>
+          Fill your pouch with common junk, shiny 90s relics, jackpot treasures, ultra-rare sky-beam
+          mythics, and map-exclusive collectibles—while watching out for point-draining traps.
+        </p>
+      </article>
+      <article class="card">
+        <h2>🎭 Unlockable &amp; Secret Skins</h2>
+        <p>
+          Unlock themed outfits like Lasagna Cat, 8-Bit NES, Street Punk, and 24K Golden, plus hidden
+          item-challenge skins, map-shrine secrets, and the nameable Baby Red Panda companion skin.
+        </p>
+      </article>
+      <article class="card">
+        <h2>🚀 Jetpack &amp; Maze Boosts</h2>
+        <p>
+          Unlock every permanent map to earn a rechargeable Jetpack accessory, and escape the rotating
+          Mystery Maze every 30 nights for Backpack, Clock, and 2X Speed Turbo boosts.
+        </p>
+      </article>
+      <article class="card">
+        <h2>🎵 Procedural Cartoon Audio</h2>
+        <p>
+          Features a synthesized Web Audio API soundtrack and cartoon sound effects—including chill
+          lounge vibes in Aero Oasis—with instant mute control.
+        </p>
+      </article>
+      <article class="card">
+        <h2>🔒 Private &amp; Self-Contained</h2>
+        <p>
+          Runs completely locally on your Android device with zero special permissions, no analytics,
+          no tracking SDKs, and no external server connections.
+        </p>
+      </article>
+    </section>
+
+    <section id="maps" class="section-box">
+      <h2>🗺️ 11 Expansive 3D Maps</h2>
+      <p>
+        Start immediately across 4 free maps, unlock higher-multiplier worlds with points or nights
+        played, and tackle 5 randomized Mystery Maze variants every 30 nights:
+      </p>
+      <div class="map-tags">
+        <span class="map-tag">🏘️ Shady Pines (Free)</span>
+        <span class="map-tag">🛍️ Midnight Mall (Free)</span>
+        <span class="map-tag">👻 Haunted Manor (Free)</span>
+        <span class="map-tag">🌕 Moon Surface (Free)</span>
+        <span class="map-tag">🫧 Aero Oasis (1.1x)</span>
+        <span class="map-tag">🏕️ Mountain Campground (1.2x)</span>
+        <span class="map-tag">🏞️ Riverside Park (1.35x)</span>
+        <span class="map-tag">🏛️ Grand Museum (1.6x)</span>
+        <span class="map-tag">🏙️ Big City Downtown (1.85x)</span>
+        <span class="map-tag">🏰 Billionaire's Mansion (2.2x)</span>
+        <span class="map-tag">🌀 Mystery Maze (5 Variants)</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>The Adventures of Jimothy!</strong> &bull;
+        <a href="privacy.html">Privacy Policy</a> &bull;
+        Support: <a href="mailto:porrittbriann@gmail.com">porrittbriann@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
